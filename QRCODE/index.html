@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>停管測試QRcode產生器</title>
+  <script src="qrcode.min.js"></script>
+  <style>
+    .main{
+      display: flex;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      align-content: center;
+      justify-content: center;
+    }
+
+    .inputs{
+      font-size: 1.5em;
+    }
+    input{
+      font-size: 1.2em;
+    }
+    button{
+      font-size: 1.2em;
+    }
+
+    .btCenter{
+      display: flex;
+      justify-content: center;
+    }
+
+    #qr{
+      margin-top: 3em;
+    }
+  </style>
+</head>
+<body>
+  <div class="main">
+    <h1>停管測試QRcode產生器</h1>
+    <div class="inputs">
+      <label for="text">發票號碼:</label>
+      <input type="text" id="text" value=""/>
+      <br/><br/>
+      <label for="amount">發票金額:</label>
+      <input type="number" id="amount" value="0"/>
+      <br/><br/>
+      <span class="btCenter"><button id="generate" onclick="generateQR()">產生</button></span>
+    </div>
+    <div id="qr"></div>
+  </div>
+
+  <script type="text/javascript">
+    function generateQR(){
+      const text = document.getElementById('text').value;
+      const amount = document.getElementById('amount').value;
+
+      const date = new Date();
+      const year = date.getFullYear() - 1911;
+
+      const qrText = `${text}${year}${pad0(date.getMonth()+1,2)}${pad0(date.getDate(),2)}45670943021064  241930 ${pad0(amount,8)}${pad0(amount,8)}${pad0(amount,16)}00000000000000000000005840000018        N`;
+      
+      const QRElement = document.getElementById('qr');
+      QRElement.innerHTML = '';    
+      new QRCode(QRElement, {
+        text: qrText,
+        width: 150,
+        height: 150,
+        colorDark: 'black',
+        colorLight: 'white',
+      });
+    }
+
+    function pad0(num, size) {
+      return String(num).padStart(size, '0');
+    }
+  </script>
+</body>
+<footer>
+</footer>
+</html>
